@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Vishal Jaiswal">
+  <title>Scholar View – Google Scholar extension for Chrome and Firefox</title>
+  <meta name="description" content="Compare Google Scholar results, copy citations in five styles and create linked PDF research reports with Scholar View for Chrome and Firefox.">
+  <meta property="og:title" content="Scholar View – Google Scholar extension for Chrome and Firefox">
+  <meta property="og:description" content="Compare Google Scholar results, copy citations in five styles and create linked PDF research reports with Scholar View for Chrome and Firefox.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/scholar-view.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/images/campus.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM13.5 2.5V9H20M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.4"/><path d="m16 16 5.3 5.3M7.4 10.4h6m-3-3v6"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 5C6 5.3 3 8.3 3 13v5h7v-7H6.8C7.1 9.2 8.2 8 10 7.4V5ZM21 5c-4 .3-7 3.3-7 8v5h7v-7h-3.2c.3-1.8 1.4-3 3.2-3.6Z"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="6.5" rx="1.7"/><rect x="3" y="14" width="18" height="6.5" rx="1.7"/><path d="M7 6.75h5m-5 10.5h5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5.5h5m4 0h7M4 12h10m4 0h2M4 18.5h2m4 0h10"/><circle cx="11" cy="5.5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18.5" r="2"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7.5 3h9a2 2 0 0 1 2 2v16L12 16.6 5.5 21V5a2 2 0 0 1 2-2Z"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#top" aria-label="Scholar View homepage">
+        <img src="assets/images/scholar-view.svg" width="38" height="38" alt="">Scholar View
+      </a>
+      <nav id="menu" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#reports">PDF reports</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button primary small" href="#install">Get extension</a>
+        <button type="button" class="menu-button icon-button" aria-expanded="false" aria-controls="menu" aria-label="Open navigation">
+          <svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="campus" aria-hidden="true"></div>
+      <div class="intro shell">
+        <h1 id="headline"><span>Google Scholar,</span> <em>simplified.<svg viewBox="0 0 362 23" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19Q148 -6 357 13" fill="none" stroke="#86b2ff" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+        <p>Compare papers, copy citations, and create PDF reports without leaving your Google Scholar results.</p>
+        <div class="actions store-actions">
+          <a class="button primary store-link" href="https://chromewebstore.google.com/detail/fldcjcacibamfblbdpbbidhhopbaahdc/" target="_blank" rel="noopener noreferrer"><img src="assets/images/chrome.svg" width="23" height="23" alt="">Get for Chrome</a>
+          <a class="button outline store-link" href="https://addons.mozilla.org/en-US/firefox/addon/scholar-view/" target="_blank" rel="noopener noreferrer"><img src="assets/images/firefox.svg" width="23" height="23" alt="">Get for Firefox</a>
+        </div>
+      </div>
+      <figure class="comparison" id="compare">
+        <div class="window">
+          <div class="window-bar">
+            <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="address"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>scholar.google.com</span>
+            <button type="button" class="toggle js-only" id="compare-toggle" role="switch" aria-label="Show Scholar View in the comparison" aria-checked="true" aria-controls="result-image">
+              Scholar View<span class="switch" aria-hidden="true"></span>
+            </button>
+          </div>
+          <a class="screen" id="compare-link" href="assets/images/cards.webp" data-enlarge aria-label="Enlarge the Scholar View screenshot">
+            <img id="result-image" src="assets/images/cards.webp" width="2400" height="1606" alt="Scholar View cards showing Defining cybersecurity, author names, a year filter and citation actions." fetchpriority="high">
+          </a>
+        </div>
+        <figcaption>
+          <span id="compare-caption" aria-live="polite">Sample search results<span class="js-only"> · Switch Scholar View off to compare</span></span>
+          <a class="zoom-link" id="compare-full" href="assets/images/cards.webp" data-enlarge data-label="Search results"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>Enlarge</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="shell features section" id="features" aria-labelledby="features-title">
+      <div class="section-copy">
+        <p class="kicker">Features</p>
+        <h2 id="features-title">From search to <em>citation.</em></h2>
+        <p class="lede">Start with a title. Find out who cited it, check the source, and keep the reference for your draft.</p>
+      </div>
+      <div class="showcase">
+        <details class="feature" name="features" open>
+          <summary><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>Copy a citation</summary>
+          <p>Choose <strong>Cite</strong>, then copy MLA, APA, Chicago, Harvard, or Vancouver. You can also export to BibTeX, EndNote, RefMan, or RefWorks.</p>
+          <a class="art citations" href="assets/images/cite.webp" data-enlarge data-label="Citation formats" aria-label="Enlarge the citation panel">
+            <img src="assets/images/cite.webp" loading="lazy" width="1580" height="1308" alt="Citation panel with a confirmation that the APA citation was copied.">
+          </a>
+        </details>
+        <details class="feature" name="features">
+          <summary><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg>Switch between two layouts</summary>
+          <p><strong>Cards</strong> show a short preview of each paper. Choose <strong>Compact</strong> to fit more titles on screen. Scholar View remembers your choice.</p>
+          <a class="art layouts" href="assets/images/compact.webp" data-enlarge data-label="Compact results" aria-label="Enlarge the compact results screenshot">
+            <img src="assets/images/compact.webp" loading="lazy" width="2400" height="1606" alt="Five compact results shown without the paper previews.">
+          </a>
+        </details>
+        <details class="feature" name="features">
+          <summary><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg>Find newer studies</summary>
+          <p>Follow <strong>Cited by</strong> to see papers that reference the original. Set a custom date range, sort by date, or narrow the list to review articles.</p>
+          <a class="art filters" href="assets/images/filter.webp" data-enlarge data-label="Filter by year" aria-label="Enlarge filtered results">
+            <img src="assets/images/filter.webp" loading="lazy" width="2400" height="1606" alt="Papers citing Defining cybersecurity filtered to 2020 through 2025.">
+          </a>
+        </details>
+        <details class="feature" name="features">
+          <summary><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg>Save papers for later</summary>
+          <p>Select <strong>Save</strong> to add a paper to your Google Scholar library. Use <strong>Download PDF</strong> for available files, or check other versions for a source you can access.</p>
+          <a class="art saved" href="assets/images/saved.webp" data-enlarge data-label="Save to your library" aria-label="Enlarge the saved paper screenshot">
+            <img src="assets/images/saved.webp" loading="lazy" width="2400" height="1606" alt="A paper marked Saved in Google Scholar search results.">
+          </a>
+        </details>
+      </div>
+    </section>
+
+    <section id="reports" class="reports" aria-labelledby="reports-title">
+      <div class="shell report-layout">
+        <div class="report-copy">
+          <p class="kicker">PDF reports</p>
+          <h2 id="reports-title">One paper and the <em>studies that cite it.</em></h2>
+          <p>Choose <strong>Full Report</strong> beside a result to collect its citation formats, the papers that cite it, up to 20 related articles, and links to other versions.</p>
+          <p>Keep the tab open until the download finishes, or use <strong>Save now</strong> for a partial report like this one.</p>
+          <a class="button paper-button" href="downloads/Scholar-View-Sample-Report.pdf" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>Open sample PDF
+          </a>
+        </div>
+        <a href="downloads/Scholar-View-Sample-Report.pdf" target="_blank" rel="noopener" class="sheets" aria-label="Open the two-page sample report for Defining cybersecurity">
+          <img class="sheet-back" src="assets/images/sources.webp" width="1030" height="1456" loading="lazy" alt="">
+          <img class="sheet-front" src="assets/images/report.webp" width="1030" height="1456" loading="lazy" alt="First page of the Defining cybersecurity sample report with links and five citation styles.">
+        </a>
+      </div>
+    </section>
+
+    <section class="install section" id="install" aria-labelledby="install-title">
+      <div class="shell install-layout">
+        <div>
+          <p class="kicker">Installation</p>
+          <h2 id="install-title">Choose your <em>browser.</em></h2>
+          <p class="lede">Open Scholar View in the Chrome Web Store or on Mozilla Add-ons for Firefox.</p>
+          <div class="actions store-actions">
+          <a class="button primary store-link" href="https://chromewebstore.google.com/detail/fldcjcacibamfblbdpbbidhhopbaahdc/" target="_blank" rel="noopener noreferrer"><img src="assets/images/chrome.svg" width="23" height="23" alt="">Get for Chrome</a>
+          <a class="button outline store-link" href="https://addons.mozilla.org/en-US/firefox/addon/scholar-view/" target="_blank" rel="noopener noreferrer"><img src="assets/images/firefox.svg" width="23" height="23" alt="">Get for Firefox</a>
+        </div>
+        </div>
+        <ol class="steps">
+          <li><h3>Add Scholar View</h3>
+            <p>Choose <strong>Add to Chrome</strong> or <strong>Add to Firefox</strong> on the store page. Review the <a href="privacy-policy.html#permissions">requested permissions</a> and confirm the installation.</p>
+          </li>
+          <li><h3>Search Google Scholar</h3>
+            <p>Open <a href="https://scholar.google.com/scholar?hl=en&amp;q=defining+cybersecurity" target="_blank" rel="noopener noreferrer">a sample search</a> or refresh an existing results tab. Look for the layout controls above the papers.</p>
+          </li>
+          <li><h3>Choose a layout</h3>
+            <p>Use <strong>Cards</strong> to read previews or <strong>Compact</strong> to scan more titles. You can change the layout or turn Scholar View off in your browser’s Extensions menu.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="faq" class="faq section" aria-labelledby="faq-title">
+      <div class="shell faq-layout">
+        <div>
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Common <em>questions.</em></h2>
+        </div>
+        <div class="questions">
+          <details><summary>Where does Scholar View work?</summary><p>It works on Google Scholar article results in desktop Chrome and Firefox at scholar.google.com and scholar.google.co.in. The controls are designed for English-language results.</p></details>
+          <details><summary>Do I need another account?</summary><p>Scholar View doesn’t require a separate account. Google may ask you to sign in to save a paper to your library or create an email alert.</p></details>
+          <details><summary>Can I download every paper?</summary><p>Availability depends on the publisher. When Scholar provides a direct PDF link, the extension can download the paper. If the download fails, it can open the source in a new tab. You can also check <strong>All versions</strong> for other sources.</p></details>
+          <details><summary>Why might a report be incomplete?</summary><p>Google Scholar can limit requests or ask for verification. Reports contain the results available at the time you save them. Check the notes inside the PDF and verify references against the original papers before submitting your work.</p></details>
+          <details id="privacy"><summary>What data does the extension use?</summary><p>Scholar View reads the results page and stores your settings in your browser. Full Report uses Google Scholar links and can send a paper’s DOI to Crossref to check author names and publication year. The PDF is created on your device. Read the <a href="privacy-policy.html">Privacy Policy</a> for details.</p></details>
+          <details><summary>How do I switch back to Google Scholar?</summary><p>Open the Extensions menu in Chrome or Firefox, select Scholar View, and switch it off. To uninstall it, use Manage Extensions in Chrome or Add-ons and themes in Firefox.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <div class="footer-main">
+        <a class="brand" href="#top"><img src="assets/images/scholar-view.svg" alt="" width="32" height="32">Scholar View</a>
+        <nav aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        </nav>
+      </div>
+      <p class="credits">Developed by <a href="about.html#vishal-jaiswal">Vishal Jaiswal</a> <span aria-hidden="true">|</span> Powered by <a href="https://www.webdeskart.com/" target="_blank" rel="noopener noreferrer">WebDeskArt</a></p>
+    </div>
+  </footer>
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head"><strong id="viewer-title">Screenshot</strong>
+      <div class="viewer-actions">
+        <button class="scale" type="button" aria-pressed="false">Zoom in</button>
+        <button class="close icon-button" aria-label="Close image" type="button"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="lightbox-frame" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>
